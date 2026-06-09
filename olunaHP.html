@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OLUNA — Firewood Sauna · Hawaii</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5efe6;
+      color: #3a2e24;
+      width: 100%;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 48px;
+      position: absolute;
+      width: 100%;
+      z-index: 10;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      letter-spacing: 0.15em;
+      color: #f5efe6;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #d8c8b0;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: #f5efe6; }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh;
+      min-height: 580px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 48px 80px;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(20,12,6,0.72) 0%,
+        rgba(20,12,6,0.25) 50%,
+        rgba(20,12,6,0.1) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: #c8a070;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 60px;
+      line-height: 1.05;
+      color: #f5ede0;
+      margin-bottom: 22px;
+      font-weight: 400;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: #e0a060;
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: #c0a888;
+      line-height: 1.8;
+      margin-bottom: 38px;
+      max-width: 400px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 34px;
+      border: 1px solid #c8a070;
+      color: #f0dfc0;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      background: transparent;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover {
+      background: rgba(200,160,112,0.15);
+    }
+
+    /* ── SECTIONS ── */
+    .section      { padding: 90px 48px; background: #f5efe6; }
+    .section-alt  { padding: 90px 48px; background: #ede4d8; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: #a08060;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: #2a1e14;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: #c09060;
+      margin-bottom: 26px;
+    }
+    .body-text {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #6a5848;
+      max-width: 480px;
+    }
+
+    /* ── CONCEPT ── */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .photo-frame {
+      aspect-ratio: 4/5;
+      overflow: hidden;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 48px;
+    }
+    .feature-card {
+      background: #f5efe6;
+      padding: 44px 32px;
+    }
+    .feature-num {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: #c09060;
+      margin-bottom: 18px;
+    }
+    .feature-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      color: #2a1e14;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+    .feature-desc {
+      font-size: 13px;
+      line-height: 1.85;
+      color: #8a7060;
+    }
+
+    /* ── PHOTO DIVIDER ── */
+    .photo-divider {
+      width: 100%;
+      height: 340px;
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-divider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+      display: block;
+    }
+    .photo-divider-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(30,18,8,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-divider-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #f5ede0;
+      letter-spacing: 0.06em;
+      font-style: italic;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .info-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 28px;
+    }
+    .info-table tr { border-bottom: 1px solid #ddd0c0; }
+    .info-table td {
+      padding: 13px 0;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    .info-table td:first-child {
+      color: #a08060;
+      width: 130px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-top: 15px;
+    }
+    .info-table td:last-child {
+      color: #5a4838;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 44px 48px;
+      border-top: 1px solid #ddd0c0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ede4d8;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      letter-spacing: 0.15em;
+      color: #7a5840;
+    }
+    .footer-copy {
+      font-size: 11px;
+      color: #b0987a;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .nav-links { gap: 20px; }
+      .hero { padding: 0 24px 60px; }
+      .hero-title { font-size: 38px; }
+      .section, .section-alt { padding: 64px 24px; }
+      .concept-grid,
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .photo-divider { height: 220px; }
+      .photo-divider-text { font-size: 20px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">OLUNA</div>
+    <ul class="nav-links">
+      <li><a href="#concept">Concept</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img
+      class="hero-img"
+      src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=85"
+      alt="Hawaii ocean beach"
+    />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Firewood Sauna · Hawaii</p>
+      <h1 class="hero-title">Fire, Forest,<br><em>&amp; Ocean Air.</em></h1>
+      <p class="hero-sub">ハワイの自然に抱かれた薪サウナ体験。炎の揺らぎと潮風の中で、静かな時間を過ごす。</p>
+      <a class="btn" href="#about">Experience OLUNA</a>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section class="section" id="concept">
+    <div class="concept-grid">
+      <div>
+        <p class="section-label">Concept</p>
+        <h2 class="section-title">自然と炎が<br>溶け合う場所</h2>
+        <div class="divider"></div>
+        <p class="body-text">
+          OLUNAは、ハワイの大地と海に寄り添った薪サウナ空間です。<br><br>
+          人工的な喧騒を離れ、薪が爆ぜる音、潮の香り、陽光—そのすべてが一つになる場所。古来より人々が火のそばで感じてきた原初の安らぎを、ここハワイで。
+        </p>
+      </div>
+      <div class="photo-frame">
+        <img
+          src="https://images.unsplash.com/photo-1599566147003-1ef1b940f9c3?w=800&q=80"
+          alt="Sauna interior with wood"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section-alt" id="experience">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">OLUNAで体験できること</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <p class="feature-num">Firewood Sauna</p>
+        <h3 class="feature-name">薪の炎、柔らかな熱</h3>
+        <p class="feature-desc">薪の炎だけが熱源。ガスや電気では生まれない、ゆっくりと体に染みこむ柔らかな熱。木が爆ぜる音が、思考を空にする。</p>
+      </div>
+      <div class="feature-card">
+        <p class="feature-num">Hawaiian Nature</p>
+        <h3 class="feature-name">ハワイの自然と共に</h3>
+        <p class="feature-desc">扉を開ければそこはハワイ。潮風、陽光、波音—サウナと自然が同じ空間に存在する、ここだけの体験。</p>
+      </div>
+      <div class="feature-card">
+        <p class="feature-num">Private Space</p>
+        <h3 class="feature-name">あなただけの時間</h3>
+        <p class="feature-desc">少人数のプライベート空間。時間を気にせず、自分たちだけのペースでハワイの火と自然を楽しむ。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO DIVIDER -->
+  <div class="photo-divider">
+    <img
+      src="https://images.unsplash.com/photo-1542259009477-d625272157b7?w=1600&q=80"
+      alt="Hawaii tropical nature"
+    />
+    <div class="photo-divider-overlay">
+      <p class="photo-divider-text">"火と自然の中で、本来の自分に戻る"</p>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">About</p>
+        <h2 class="section-title">OLUNA について</h2>
+        <div class="divider"></div>
+        <p class="body-text">
+          ハワイで生まれたフィンランド式薪サウナ施設。「火と自然の中で、本来の自分に戻る」をコンセプトに、過剰な演出を省いたシンプルで本質的なサウナ体験を提供します。
+        </p>
+        <table class="info-table">
+          <tr><td>施設名</td><td>OLUNA Firewood Sauna</td></tr>
+          <tr><td>所在地</td><td>Hawaii, USA</td></tr>
+          <tr><td>スタイル</td><td>薪サウナ（フィンランド式）</td></tr>
+          <tr><td>利用形式</td><td>プライベート貸切</td></tr>
+          <tr><td>予約</td><td>要予約</td></tr>
+          <tr><td>言語対応</td><td>English / 日本語</td></tr>
+        </table>
+      </div>
+      <div class="photo-frame" style="aspect-ratio:3/4;">
+        <img
+          src="https://images.unsplash.com/photo-1505852679233-d9fd70aff56d?w=800&q=80"
+          alt="Hawaii tropical greenery"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">OLUNA</div>
+    <p class="footer-copy">© 2025 OLUNA Firewood Sauna · Hawaii</p>
+  </footer>
+
+</body>
+</html>
